@@ -1,0 +1,4 @@
+# iClosed's after-booking address is saved as "apply.buildsignals.com/thank-you" (no https://), so the
+# browser treats it as a path on this site and lands on a 404 (found Dec 15 2026 in Ariel's QA booking).
+# Send any such address to the real page; Netlify keeps the query string.
+/apply.buildsignals.com/*  /:splat  301
