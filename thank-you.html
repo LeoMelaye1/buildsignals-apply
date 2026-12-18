@@ -39,11 +39,13 @@ src="https://www.facebook.com/tr?id=2609465719513721&ev=PageView&noscript=1"
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>BuildSignals | You're Booked</title>
-<meta name="description" content="Your BuildSignals strategy call is confirmed. Here is what happens next and how to prepare.">
+<meta name="description" content="Your BuildSignals growth call is confirmed. Here is what happens next and how to prepare.">
 <meta name="theme-color" content="#0E1416">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<!-- The results section at the bottom uses the shared ad-page styles. This page's own styles below load after them, so the confirmation part looks the same as before. -->
+<link rel="stylesheet" href="/lp/lp.css">
 <style>
 :root{--ink:#111111;--body:#2B2A26;--muted:#6B675C;--line:#E4E0D6;--accent:#E0322B;--bar:#0E1416;--ok:#1B9A5B;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -55,7 +57,7 @@ body{font-family:'Barlow',system-ui,-apple-system,sans-serif;-webkit-font-smooth
 .brand{display:flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none}
 .brand img{display:block;height:30px;width:auto}
 
-.wrap{width:100%;max-width:680px;margin:0 auto;padding:0 24px}
+main.wrap{width:100%;max-width:680px;margin:0 auto;padding:0 24px}
 
 /* Confirmation hero */
 .hero{text-align:center;padding:48px 0 6px}
@@ -78,26 +80,7 @@ ol.steps,ul.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction
 .note{background:#FBF4F3;border:1px solid #F1D9D7;border-radius:12px;padding:18px 20px;margin:22px 0;font-size:15px;line-height:1.5;color:var(--body)}
 .note b{color:var(--ink)}
 
-/* Proof section */
-.proof{border-top:1px solid var(--line);margin-top:30px;padding-top:34px}
-.sec-h{font-family:'Poppins',sans-serif;font-weight:600;font-size:clamp(20px,3vw,28px);line-height:1.2;text-align:center;margin:0 0 4px}
-.sec-sub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 22px}
-
-.logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:26px 34px;margin:0 auto 30px;max-width:620px}
-.logos img{height:30px;width:auto;filter:grayscale(1);opacity:.7}
-.logos img.sq{height:48px}
-
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.shots figure{margin:0}
-.shots a{display:block}
-.shots img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
-.shots figcaption{font-size:13px;line-height:1.4;color:var(--body);margin-top:8px}
-.shots figcaption b{color:var(--ink)}
-
-.stat-row{text-align:center;margin:32px 0 8px}
-.stat-row .stat{font-family:'Poppins',sans-serif;font-weight:600;font-size:clamp(18px,2.4vw,24px);color:var(--ink);margin:0}
-.stat-row .stars{color:var(--accent);letter-spacing:2px;font-size:15px;margin:8px 0 0}
-.stat-row .rev{font-size:14px;color:var(--muted);margin:4px 0 0}
+/* Results: the section at the bottom uses /lp/lp.css, the same blocks as the ad pages and /book. */
 
 footer{border-top:1px solid var(--line);padding:22px 20px 30px;text-align:center;font-size:13px;color:var(--muted);margin-top:30px}
 footer a{color:var(--muted)}
@@ -106,7 +89,6 @@ footer a{color:var(--muted)}
   .topbar{padding:18px}.brand img{height:26px}
   .hero{padding:34px 0 4px}
   .card{padding:22px 18px}
-  .logos{gap:20px 26px}.logos img{height:24px}.logos img.sq{height:40px}
 }
 </style>
 <!-- Microsoft Clarity (heatmaps + session recordings) -->
@@ -128,7 +110,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, documen
       <path d="M25 39.5l9 9 17-19" stroke="#1B9A5B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
     </svg>
     <h1>You're <span class="a">booked</span>.</h1>
-    <p class="sub">Your strategy call is confirmed. Check your <b>email and text messages</b> for the exact time and your calendar invite. Tap the invite to add it so the time does not slip.</p>
+    <p class="sub">Your growth call is confirmed. Check your <b>email and text messages</b> for the exact time and your calendar invite. Tap the invite to add it so the time does not slip.</p>
   </section>
 
   <section class="card">
@@ -156,50 +138,18 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, documen
        <div style="margin:26px 0"><div style="position:relative;padding-top:56.25%"><iframe src="YOUR_VIDEO_EMBED_URL" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:14px" allow="autoplay; fullscreen" allowfullscreen></iframe></div></div>
   -->
 
-  <section class="proof">
-    <p class="sec-h">While you wait, here's what this looks like</p>
-    <p class="sec-sub">Real results from the companies we book for.</p>
-
-    <div class="logos">
-      <img src="https://apply.buildsignals.com/hfloresconstruction.png" alt="H. Flores Construction" loading="lazy">
-      <img src="https://apply.buildsignals.com/contractor2.png" alt="Contractor 2.0" loading="lazy">
-      <img src="https://apply.buildsignals.com/watkinson_construction_logo_-_Moises_Abarca-removebg-preview-1.png" alt="Watkinson Construction" loading="lazy">
-      <img src="https://apply.buildsignals.com/first-priority-home-solutions.png" alt="First Priority Home Solutions" loading="lazy">
-      <img src="https://apply.buildsignals.com/dream-bath.png" alt="Dream Bath" loading="lazy">
-      <img src="https://apply.buildsignals.com/bath-by-tomorrow.png" alt="Bath By Tomorrow" class="sq" loading="lazy">
-      <img src="https://apply.buildsignals.com/sakura-cucina.png" alt="Sakura Cucina" class="sq" loading="lazy">
-      <img src="https://apply.buildsignals.com/logo%20(1).png" alt="Banner LLC" loading="lazy">
-    </div>
-
-    <div class="shots">
-      <figure>
-        <a href="https://apply.buildsignals.com/results-hflores-1%20(1).jpg" target="_blank" rel="noopener"><img src="https://apply.buildsignals.com/results-hflores-1%20(1).jpg" alt="H. Flores Construction results" loading="lazy"></a>
-        <figcaption><b>H. Flores Construction:</b> 6 appointments and $120k booked in his first 5 days, from $361 in ads.</figcaption>
-      </figure>
-      <figure>
-        <a href="https://apply.buildsignals.com/results-mtr-3%20(1).jpg" target="_blank" rel="noopener"><img src="https://apply.buildsignals.com/results-mtr-3%20(1).jpg" alt="MTR Baths results" loading="lazy"></a>
-        <figcaption><b>MTR Baths:</b> over $140k closed in a single month, their biggest month ever.</figcaption>
-      </figure>
-      <figure>
-        <a href="https://apply.buildsignals.com/results-valencia-1%20(1).jpg" target="_blank" rel="noopener"><img src="https://apply.buildsignals.com/results-valencia-1%20(1).jpg" alt="Valencia Construction Pros results" loading="lazy"></a>
-        <figcaption><b>Valencia Construction Pros:</b> $44,000 closed in 12 days.</figcaption>
-      </figure>
-      <figure>
-        <a href="https://apply.buildsignals.com/results-contractor2-3%20(1).jpg" target="_blank" rel="noopener"><img src="https://apply.buildsignals.com/results-contractor2-3%20(1).jpg" alt="Contractor 2.0 results" loading="lazy"></a>
-        <figcaption><b>Contractor 2.0:</b> first appointment 15 minutes after launch, $22,000 job signed by day 10.</figcaption>
-      </figure>
-    </div>
-
-    <!-- REAL TESTIMONIALS GO HERE. Send me the actual Google review text or a video clip and I will drop them in word for word. -->
-
-    <div class="stat-row">
-      <p class="stat">Over $2.8M generated for our clients this year.</p>
-      <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-      <p class="rev">23 five-star reviews on Google</p>
-    </div>
-  </section>
-
 </main>
+
+<section class="proof" id="results" aria-labelledby="proof-h"><div class="wrap">
+<h2 id="proof-h">While you wait, here's what this looks like.</h2>
+<p class="proof-sub">Every result below comes straight from our clients' pipelines, texts and stories. Homeowner names are blurred. Tap any picture to see it full size.</p>
+<article class="client"><div class="head"><div class="txt"><p class="who">Valencia Construction Pros</p><p class="big"><span class="a">$279,025</span> closed from 12 jobs since July.</p><p class="line">It started with $44,000 closed in their first 12 days.</p></div><figure class="callpic"><img src="/call-valencia.jpg" alt="Leo Melaye on a call with Ricardo Valencia" width="1200" height="336" loading="lazy"><figcaption>Kickoff call with Ricardo Valencia</figcaption></figure></div><div class="crm"><a href="/lp/results/valencia-closed-12-jobs.webp" target="_blank" rel="noopener"><img src="/lp/results/valencia-closed-1.webp" alt="Valencia Construction Pros pipeline, Closed column: 12 won jobs, $279,025 (part 1 of 3)" width="420" height="820" loading="lazy"></a><a href="/lp/results/valencia-closed-12-jobs.webp" target="_blank" rel="noopener"><img src="/lp/results/valencia-closed-2.webp" alt="Valencia Construction Pros pipeline, Closed column: 12 won jobs, $279,025 (part 2 of 3)" width="420" height="853" loading="lazy"></a><a href="/lp/results/valencia-closed-12-jobs.webp" target="_blank" rel="noopener"><img src="/lp/results/valencia-closed-3.webp" alt="Valencia Construction Pros pipeline, Closed column: 12 won jobs, $279,025 (part 3 of 3)" width="420" height="861" loading="lazy"></a></div><p class="crmcap">Their pipeline's Closed column: all 12 jobs, $279,025.<span class="swipe"> Swipe to see all 12.</span></p><div class="pics"><figure><a href="/results-valencia-1%20(1).jpg" target="_blank" rel="noopener"><img src="/results-valencia-1%20(1).jpg" alt="Valencia Construction Pros: $44,000 in closed deals in 12 days" width="720" height="1282" loading="lazy"></a><figcaption>$44,000 closed in their first 12 days</figcaption></figure></div></article>
+<article class="client"><div class="head"><div class="txt"><p class="who">CaliFirst Remodel</p><p class="big"><span class="a">$145,751</span> closed in 30 days.</p><p class="line">8 jobs in one month: 5 bathrooms and 3 roofs.</p></div></div><div class="crm"><a href="/lp/results/califirst-closed-8-jobs.webp" target="_blank" rel="noopener"><img src="/lp/results/califirst-closed-1.webp" alt="CaliFirst Remodel pipeline, Closed column: 8 jobs, $145,751 (part 1 of 3)" width="420" height="675" loading="lazy"></a><a href="/lp/results/califirst-closed-8-jobs.webp" target="_blank" rel="noopener"><img src="/lp/results/califirst-closed-2.webp" alt="CaliFirst Remodel pipeline, Closed column: 8 jobs, $145,751 (part 2 of 3)" width="420" height="661" loading="lazy"></a><a href="/lp/results/califirst-closed-8-jobs.webp" target="_blank" rel="noopener"><img src="/lp/results/califirst-closed-3.webp" alt="CaliFirst Remodel pipeline, Closed column: 8 jobs, $145,751 (part 3 of 3)" width="420" height="466" loading="lazy"></a></div><p class="crmcap">Their pipeline: all 8 closed jobs, $145,751.<span class="swipe"> Swipe to see all 8.</span></p></article>
+<article class="client"><div class="head"><div class="txt"><p class="who">MTR Baths</p><p class="big">Over <span class="a">$140,000</span> closed in one month.</p><p class="line">Their biggest month ever, and $275,000 closed this year.</p></div></div><div class="pics"><figure><a href="/lp/results/mtr-140k-month.jpg" target="_blank" rel="noopener"><img src="/lp/results/mtr-140k-month.jpg" alt="MTR Baths: over $140k closed this month" width="720" height="1282" loading="lazy"></a><figcaption>"We're at over 140k this month"</figcaption></figure><figure><a href="/lp/results/mtr-4-bathrooms-one-week.jpg" target="_blank" rel="noopener"><img src="/lp/results/mtr-4-bathrooms-one-week.jpg" alt="MTR Baths: 4 more bathrooms closed in one week" width="720" height="1282" loading="lazy"></a><figcaption>4 more bathrooms closed in one week</figcaption></figure><figure><a href="/lp/results/mtr-135k-this-year.jpg" target="_blank" rel="noopener"><img src="/lp/results/mtr-135k-this-year.jpg" alt="MTR Baths: over $135,000 in the first half of the year" width="720" height="1282" loading="lazy"></a><figcaption>Over $135,000 by mid-year</figcaption></figure></div></article>
+<article class="client"><div class="head"><div class="txt"><p class="who">H. Flores Construction</p><p class="big">6 appointments and <span class="a">$120,000</span> on the board in 5 days.</p><p class="line">Since July: $73,299 closed from 6 jobs.</p></div><figure class="callpic"><img src="/call-hflores.jpg" alt="Leo Melaye on a call with Huver Flores" width="1200" height="794" loading="lazy"><figcaption>Leo with Huver Flores, owner</figcaption></figure></div><div class="pics"><figure><a href="/results-hflores-1%20(1).jpg" target="_blank" rel="noopener"><img src="/results-hflores-1%20(1).jpg" alt="H. Flores Construction: 6 appointments and $120k scheduled in 5 days" width="720" height="1282" loading="lazy"></a><figcaption>6 appointments in the first 5 days</figcaption></figure><figure><a href="/lp/results/hflores-16k-first-deal.jpg" target="_blank" rel="noopener"><img src="/lp/results/hflores-16k-first-deal.jpg" alt="H. Flores Construction: first deal, a $16,000 job in 3 weeks" width="720" height="1282" loading="lazy"></a><figcaption>First deal: $16,000 in 3 weeks</figcaption></figure><figure><a href="/lp/results/hflores-3-jobs-44k.jpg" target="_blank" rel="noopener"><img src="/lp/results/hflores-3-jobs-44k.jpg" alt="H. Flores Construction: 3 jobs, $44k in remodels in under 30 days" width="720" height="1282" loading="lazy"></a><figcaption>3 jobs, $44K in under 30 days</figcaption></figure></div></article>
+<article class="client"><div class="head"><div class="txt"><p class="who">Contractor 2.0</p><p class="big"><span class="a">$22,000</span> kitchen signed on day 10.</p><p class="line">First appointment 15 minutes after launch. The second inside 12 hours.</p></div><figure class="callpic"><img src="/call-esteban.jpg" alt="Leo Melaye on a call with Esteban Molina" width="1200" height="791" loading="lazy"><figcaption>Leo with Esteban Molina, owner</figcaption></figure></div><div class="pics"><figure><a href="/results-contractor2-1%20(1).jpg" target="_blank" rel="noopener"><img src="/results-contractor2-1%20(1).jpg" alt="Contractor 2.0: first appointment 15 minutes after the ads went up" width="720" height="1282" loading="lazy"></a><figcaption>First appointment, 15 minutes after launch</figcaption></figure><figure><a href="/results-contractor2-2%20(1).jpg" target="_blank" rel="noopener"><img src="/results-contractor2-2%20(1).jpg" alt="Contractor 2.0: second appointment in less than 12 hours" width="720" height="1282" loading="lazy"></a><figcaption>Second one inside 12 hours</figcaption></figure><figure><a href="/lp/results/contractor2-22k-kitchen.jpg" target="_blank" rel="noopener"><img src="/lp/results/contractor2-22k-kitchen.jpg" alt="Contractor 2.0: a $22,000 kitchen closed in 10 days" width="720" height="1282" loading="lazy"></a><figcaption>$22,000 kitchen closed on day 10</figcaption></figure></div></article>
+<article class="client"><div class="head"><div class="txt"><p class="big">Over <span class="a">$2.8M</span> generated for our clients this year.</p><p class="line">One LA remodeler: 71 booked bath appointments from our ads in its first five weeks.</p><p class="line">23 five-star reviews on Google.</p></div></div></article>
+</div></section>
 
 <footer>BuildSignals &middot; (213) 449-7226 &middot; <a href="https://buildsignals.com/privacy.html">Privacy</a> &middot; <a href="https://buildsignals.com/terms.html">Terms</a></footer>
 
