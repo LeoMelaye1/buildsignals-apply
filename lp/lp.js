@@ -5,6 +5,13 @@
 (function(){
   var mount = document.getElementById('calmount');
   if (!mount || mount.querySelector('.iclosed-widget')) return;
+  // Step-by-step form in front of the calendar (lp/steps.js, Smartcore format). Preview only for now: ?steps=1.
+  if (/(^|[?&])steps=1(&|$)/.test(location.search.slice(1))) {
+    var sf = document.createElement('script');
+    sf.src = '/lp/steps.js';
+    document.body.appendChild(sf);
+    return;
+  }
   var url = 'https://app.iclosed.io/e/buildsignals/strategy-call';
   if (location.search && location.search.length > 1) url += '?' + location.search.slice(1);
   var w = document.createElement('div');
