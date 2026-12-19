@@ -8,6 +8,10 @@
   var mount = document.getElementById('calmount');
   if (!mount || mount.querySelector('.sf')) return;
 
+  // Under $80K a month: "we don't want to have them come in" (Leo, Dec 18 2026).
+  var SMALL = ["We're not the right fit just yet.",
+    'Our program works best for companies doing more than $80K a month. Come back when you get there, and we will be glad to talk.'];
+
   var STEPS = [
     { id: 'role', kind: 'choice', q: 'What is your role in the business?',
       choices: [
@@ -18,8 +22,7 @@
       ] },
     { id: 'revenue', kind: 'choice', q: 'What is the size of your business?', hint: 'Average monthly revenue',
       param: 'yearly-revenue',
-      choices: [ { label: '$0 to $20K', stop: ["We're not the right fit just yet.",
-        'Our program works best for companies doing more than $20K a month. Come back when you get there, and we will be glad to talk.'] }, { label: '$20K to $80K' }, { label: '$80K to $250K' }, { label: '$250K+' } ] },
+      choices: [ { label: '$0 to $20K', stop: SMALL }, { label: '$20K to $80K', stop: SMALL }, { label: '$80K to $250K' }, { label: '$250K+' } ] },
     { id: 'speed', kind: 'choice', q: 'How fast do you want to start booking more jobs?',
       hint: 'Limited spots per market. We only work with companies serious about scaling.',
       param: 'how-fast-do-you-want-to-start-booking-more-jobs-limited-spots-per-market-we-only-work-with-companies-serious-about-scaling',
