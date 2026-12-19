@@ -5,25 +5,28 @@
 (function(){
   var mount = document.getElementById('calmount');
   if (!mount || mount.querySelector('.iclosed-widget')) return;
-  // Step-by-step form in front of the calendar (lp/steps.js, Smartcore format). Preview only for now: ?steps=1.
-  if (/(^|[?&])steps=1(&|$)/.test(location.search.slice(1))) {
-    var sf = document.createElement('script');
-    sf.src = '/lp/steps.js';
-    document.body.appendChild(sf);
-    return;
+  // The step-by-step form (lp/steps.js) comes first, then the same calendar on its time slots (live Dec 19 2026).
+  // Plain calendar instead: ?steps=0 in the address, or data-steps="off" on #calmount (/book: those visitors already answered).
+  if (mount.getAttribute('data-steps') === 'off' || /[?&]steps=0(&|$)/.test(location.search)) return calendar();
+  var sf = document.createElement('script');
+  sf.src = '/lp/steps.js';
+  sf.onerror = calendar; // the form didn't load: never leave the page without a way to book
+  document.body.appendChild(sf);
+
+  function calendar(){
+    var url = 'https://app.iclosed.io/e/buildsignals/strategy-call';
+    if (location.search && location.search.length > 1) url += '?' + location.search.slice(1);
+    var w = document.createElement('div');
+    w.className = 'iclosed-widget';
+    w.setAttribute('data-url', url);
+    w.setAttribute('title', 'Strategy call');
+    w.style.width = '100%';
+    w.style.height = '620px';
+    mount.appendChild(w);
+    var s = document.createElement('script');
+    s.type = 'text/javascript';
+    s.async = true;
+    s.src = 'https://app.iclosed.io/assets/widget.js';
+    document.body.appendChild(s);
   }
-  var url = 'https://app.iclosed.io/e/buildsignals/strategy-call';
-  if (location.search && location.search.length > 1) url += '?' + location.search.slice(1);
-  var w = document.createElement('div');
-  w.className = 'iclosed-widget';
-  w.setAttribute('data-url', url);
-  w.setAttribute('title', 'Strategy call');
-  w.style.width = '100%';
-  w.style.height = '620px';
-  mount.appendChild(w);
-  var s = document.createElement('script');
-  s.type = 'text/javascript';
-  s.async = true;
-  s.src = 'https://app.iclosed.io/assets/widget.js';
-  document.body.appendChild(s);
 })();
