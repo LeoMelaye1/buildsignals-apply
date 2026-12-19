@@ -14,7 +14,10 @@ img{max-width:100%}
 
 /* Top: headline, rule, one line */
 .top{padding:48px 0 4px;text-align:center}
-.top h1{font-family:'Poppins',system-ui,sans-serif;font-weight:700;font-size:clamp(30px,5.2vw,54px);line-height:1.13;letter-spacing:-.015em;margin:0 auto;max-width:940px}
+.top h1{font-family:'Poppins',system-ui,sans-serif;font-weight:700;font-size:clamp(30px,5.2vw,54px);line-height:1.13;letter-spacing:-.015em;margin:0 auto;max-width:940px;text-wrap:balance}
+/* Long headlines run smaller; a second sentence in red sits under the first as its own, smaller line (Leo, Dec 18) */
+.top h1.long{font-size:clamp(25px,3.7vw,38px);line-height:1.22;max-width:860px}
+.top h1 .a.second{display:block;font-size:.62em;font-weight:600;line-height:1.35;letter-spacing:0;margin-top:.5em}
 .rule{width:min(720px,88%);height:3px;border-radius:2px;background:var(--accent);margin:26px auto 0}
 .sub{font-family:'Poppins',system-ui,sans-serif;font-weight:600;font-size:clamp(17px,2.1vw,22px);line-height:1.4;margin:20px auto 0;max-width:780px}
 
