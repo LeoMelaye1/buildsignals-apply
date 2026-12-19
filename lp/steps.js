@@ -8,9 +8,9 @@
   var mount = document.getElementById('calmount');
   if (!mount || mount.querySelector('.sf')) return;
 
-  // Under $80K a month: "we don't want to have them come in" (Leo, Dec 18 2026).
+  // Under $40K a month is stopped, the same as the calendar on buildsignals.com (Leo, Dec 19 2026; it was $80K for a day).
   var SMALL = ["We're not the right fit just yet.",
-    'Our program works best for companies doing more than $80K a month. Come back when you get there, and we will be glad to talk.'];
+    'Our program works best for companies doing more than $40K a month. Come back when you get there, and we will be glad to talk.'];
 
   var STEPS = [
     { id: 'role', kind: 'choice', q: 'What is your role in the business?',
@@ -22,7 +22,8 @@
       ] },
     { id: 'revenue', kind: 'choice', q: 'What is the size of your business?', hint: 'Average monthly revenue',
       param: 'yearly-revenue',
-      choices: [ { label: '$0 to $20K', stop: SMALL }, { label: '$20K to $80K', stop: SMALL }, { label: '$80K to $250K' }, { label: '$250K+' } ] },
+      // iClosed has no "$40K to $80K" answer of its own, so it is sent as the one that covers it, "$20K to $80K".
+      choices: [ { label: 'Under $40K', stop: SMALL }, { label: '$40K to $80K', value: '$20K to $80K' }, { label: '$80K to $250K' }, { label: '$250K+' } ] },
     { id: 'speed', kind: 'choice', q: 'How fast do you want to start booking more jobs?',
       hint: 'Limited spots per market. We only work with companies serious about scaling.',
       param: 'how-fast-do-you-want-to-start-booking-more-jobs-limited-spots-per-market-we-only-work-with-companies-serious-about-scaling',
