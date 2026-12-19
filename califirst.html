@@ -224,28 +224,14 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, documen
 
   <section class="scheduler" id="check">
     <p class="claim">Want this in your area? <span class="a">One company per trade in each area. Book 15 minutes to see if yours is open.</span></p>
-    <!-- The iClosed widget is added here on page load, with the ad's UTM parameters. -->
+    <!-- The step-by-step form, then the iClosed calendar (lp/lp.js + lp/steps.js), same as the ad pages: it stops companies under $80K a month (Leo, Dec 19 2026). -->
     <div id="calmount"></div>
   </section>
 </main>
 
 <footer>BuildSignals · (213) 449-7226 · <a href="https://buildsignals.com/privacy.html">Privacy</a> · <a href="https://buildsignals.com/terms.html">Terms</a></footer>
 
-<script>
-// Same iClosed calendar as the apply page; the ad's UTM parameters pass through to iClosed.
-(function(){
-  var mount=document.getElementById('calmount');
-  if(!mount || mount.querySelector('.iclosed-widget')) return;
-  var url='https://app.iclosed.io/e/buildsignals/strategy-call';
-  if(location.search && location.search.length>1) url+='?'+location.search.slice(1);
-  var w=document.createElement('div');
-  w.className='iclosed-widget'; w.setAttribute('data-url', url); w.setAttribute('title', 'Strategy call');
-  w.style.width='100%'; w.style.height='620px';
-  mount.appendChild(w);
-  var s=document.createElement('script'); s.type='text/javascript'; s.async=true; s.src='https://app.iclosed.io/assets/widget.js';
-  document.body.appendChild(s);
-})();
-</script>
+<script src="/lp/lp.js" defer></script>
 
 </body>
 </html>
