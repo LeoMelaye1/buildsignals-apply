@@ -14,6 +14,8 @@ img{max-width:100%}
 
 /* Top: headline, rule, one line */
 .top{padding:48px 0 4px;text-align:center}
+/* Who the page is for: the first line on the page, above the headline (Leo, Dec 20) */
+.who-for{font-family:'Poppins',system-ui,sans-serif;font-weight:700;font-size:clamp(16px,4.5vw,24px);line-height:1.3;margin:0 auto 14px;text-wrap:balance}
 .top h1{font-family:'Poppins',system-ui,sans-serif;font-weight:700;font-size:clamp(30px,5.2vw,54px);line-height:1.13;letter-spacing:-.015em;margin:0 auto;max-width:940px;text-wrap:balance}
 /* Long headlines run smaller; a second sentence in red sits under the first as its own, smaller line (Leo, Dec 18) */
 .top h1.long{font-size:clamp(25px,3.7vw,38px);line-height:1.22;max-width:860px}
