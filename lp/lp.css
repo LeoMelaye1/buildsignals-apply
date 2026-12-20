@@ -21,7 +21,7 @@ img{max-width:100%}
 .top h1.long{font-size:clamp(25px,3.7vw,38px);line-height:1.22;max-width:860px}
 .top h1 .a.second{display:block;font-size:.62em;font-weight:600;line-height:1.35;letter-spacing:0;margin-top:.5em}
 .rule{width:min(720px,88%);height:3px;border-radius:2px;background:var(--accent);margin:26px auto 0}
-.sub{font-family:'Poppins',system-ui,sans-serif;font-weight:600;font-size:clamp(17px,2.1vw,22px);line-height:1.4;margin:20px auto 0;max-width:780px}
+.sub{font-family:'Poppins',system-ui,sans-serif;font-weight:600;font-size:clamp(17px,2.1vw,22px);line-height:1.4;margin:20px auto 0;max-width:780px;text-wrap:balance}
 
 /* Logos */
 .logos{padding:24px 0 4px;text-align:center}
