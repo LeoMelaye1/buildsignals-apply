@@ -38,8 +38,8 @@ src="https://www.facebook.com/tr?id=2609465719513721&ev=PageView&noscript=1"
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>BuildSignals | You're Booked</title>
-<meta name="description" content="Your BuildSignals growth call is confirmed. Here is what happens next and how to prepare.">
+<title>BuildSignals | Wait, You're Not Finished</title>
+<meta name="description" content="Your BuildSignals growth call is booked. One more step: accept the calendar invite we just emailed you.">
 <meta name="theme-color" content="#0E1416">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,6 +69,7 @@ h1 .a{color:var(--accent)}
 
 /* Sections */
 .card{border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin:22px 0}
+.card.invite{border:2px solid var(--accent);margin-top:26px}
 .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 14px}
 ol.steps,ul.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
 .steps li{display:flex;gap:13px;align-items:flex-start;font-size:16px;line-height:1.5;color:var(--body)}
@@ -104,13 +105,21 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, documen
 
 <main class="wrap">
 
+  <!-- Leo, Dec 20 2026: the page opens with "Wait... you're not finished" at the top middle, then how to accept the
+       calendar invite. The invite is a Google Calendar invitation from Leo Melaye's calendar (iClosed event "strategy-call"),
+       subject "Invitation: <name> x Bathroom Remodeling Growth Call. ...", with the Google Meet link inside. -->
   <section class="hero">
-    <svg class="check" viewBox="0 0 76 76" fill="none" aria-hidden="true">
-      <circle cx="38" cy="38" r="36" fill="#EAF7F0" stroke="#1B9A5B" stroke-width="2"></circle>
-      <path d="M25 39.5l9 9 17-19" stroke="#1B9A5B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
-    </svg>
-    <h1>You're <span class="a">booked</span>.</h1>
-    <p class="sub">Your growth call is confirmed. Check your <b>email and text messages</b> for the exact time and your calendar invite. Tap the invite to add it so the time does not slip.</p>
+    <h1>Wait... you're <span class="a">not finished</span>.</h1>
+    <p class="sub">Your call is booked. Now take 30 seconds to <b>accept the calendar invite</b> we just sent to your email, so the call is on your calendar.</p>
+  </section>
+
+  <section class="card invite">
+    <p class="lbl">Accept your invite</p>
+    <ol class="steps">
+      <li><span class="num">1</span><span><b>Open your email.</b> Look for the email from <b>Leo Melaye</b> whose subject starts with <b>"Invitation:"</b> and says <b>Growth Call</b>. It has your call time and the Google Meet link.</span></li>
+      <li><span class="num">2</span><span><b>Tap "Yes"</b> in the invite to accept it. In Outlook or Apple Mail the button says <b>"Accept"</b>.</span></li>
+      <li><span class="num">3</span><span><b>Don't see it?</b> Check your Spam and Promotions folders. If it's there, mark it "Not spam", then tap "Yes".</span></li>
+    </ol>
   </section>
 
   <section class="card">
