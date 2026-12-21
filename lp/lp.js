@@ -1,5 +1,5 @@
 // Every landing page loads the iClosed calendar from here.
-// iClosed asks all the questions itself and stops companies under $40K a month, sales reps and "Just looking"
+// iClosed asks all the questions itself and stops companies under $80K a month (was $40K until Dec 20 2026), sales reps and "Just looking"
 // (event > Invitee Questions and Disqualification; Business plan; Leo, Dec 19 2026: iClosed only). It sends them to /not-a-fit.
 // The ad's UTM tags (and fbclid) are passed through, so iClosed records where each booking came from.
 // iClosed fires the pixel's "Call booked" event (invitee_meeting_scheduled) that the campaign optimizes on,
