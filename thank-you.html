@@ -70,6 +70,9 @@ h1 .a{color:var(--accent)}
 /* Sections */
 .card{border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin:22px 0}
 .card.invite{border:2px solid var(--accent);margin-top:26px}
+.card.phone{text-align:center}
+.card.phone .tel{display:block;font-family:'Poppins',system-ui,sans-serif;font-weight:600;font-size:clamp(28px,4.2vw,36px);line-height:1.2;color:var(--ink);text-decoration:none;margin:0 0 10px}
+.phone-sub{margin:0 auto;max-width:480px;font-size:16px;line-height:1.5;color:var(--body)}
 .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 14px}
 ol.steps,ul.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
 .steps li{display:flex;gap:13px;align-items:flex-start;font-size:16px;line-height:1.5;color:var(--body)}
@@ -120,6 +123,14 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, documen
       <li><span class="num">2</span><span><b>Tap "Yes"</b> in the invite to accept it. In Outlook or Apple Mail the button says <b>"Accept"</b>.</span></li>
       <li><span class="num">3</span><span><b>Don't see it?</b> Check your Spam and Promotions folders. If it's there, mark it "Not spam", then tap "Yes".</span></li>
     </ol>
+  </section>
+
+  <!-- Leo, Dec 20 2026: show the number we text from. (971) 290-5686 is the Build Signals GHL default number: texts to
+       iClosed bookers go out from it (checked in Conversations) and Ariel's calls do too. If the default number changes, change it here. -->
+  <section class="card phone">
+    <p class="lbl">Look out for this number</p>
+    <a class="tel" href="tel:+19712905686">(971) 290-5686</a>
+    <p class="phone-sub">We'll be texting you from this number. We will be trying to reach you to learn more about your business before our call.</p>
   </section>
 
   <section class="card">
