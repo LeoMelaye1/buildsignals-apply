@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Opened in Safari from Facebook's or Instagram's own browser, which can't add a calendar entry itself. The address holds only the
+     start and the end of the call. No pixel and no Clarity on this page. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>BuildSignals | Add your call</title>
+<meta name="theme-color" content="#0E1416">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Barlow:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#0E1416;color:#fff;font-family:'Barlow',system-ui,-apple-system,sans-serif;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+h1{font-family:'Poppins',system-ui,sans-serif;font-weight:800;font-size:clamp(32px,9vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0}
+p{font-size:20px;line-height:1.4;margin:12px 0 0}
+button{appearance:none;border:0;border-radius:10px;background:#16803F;color:#fff;font-family:'Poppins',system-ui,sans-serif;font-weight:700;font-size:20px;padding:20px 26px;margin:26px 0 0;width:100%;max-width:400px;cursor:pointer}
+a{color:#fff}
+</style>
+</head>
+<body>
+<h1>Save your BuildSignals call.</h1>
+<p id="when">Your growth call with BuildSignals.</p>
+<button id="go" type="button">Add to my calendar</button>
+<p style="font-size:17px;color:#B9C1C2">Then go back to the page you came from.</p>
+<script src="/lp/call.js"></script>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search), c = BSCall.read('event_start_time=' + (q.get('start') || '') + '&event_end_time=' + (q.get('end') || ''));
+  var b = document.getElementById('go');
+  if (!c.start) { document.getElementById('when').textContent = 'The link to your call is in the calendar invite we emailed you.'; b.hidden = true; b.style.display = 'none'; return; }
+  document.getElementById('when').textContent = BSCall.fmt(c.start, c.tz, {weekday:'long', month:'long', day:'numeric'}) + ' at ' + BSCall.time(c.start, c.tz);
+  b.onclick = function(){ BSCall.file(c); };
+})();
+</script>
+</body>
+</html>

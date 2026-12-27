@@ -1,0 +1,4 @@
+# The contact card behind "Save this number" on /confirmed: shown by the phone as a contact, not as a file
+/buildsignals.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: inline; filename="BuildSignals.vcf"

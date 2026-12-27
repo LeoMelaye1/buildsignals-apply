@@ -2,11 +2,10 @@
 <html lang="en">
 <head>
 <script>
-// Runs before any tracking loads. iClosed's redirects add the invitee's details to the address
-// (?iclosedEmail=...&iclosedPhone=...&iclosedName=..., seen on its turn-away redirect on Nov 24, 2026, and the
-// booking redirect here has "Enable forwarding of event parameters" on). Keep only the utm_ tags in the address,
-// so no name, email or phone number reaches Meta or Clarity. The offer check at the bottom of the page reads the
-// original query from window.__bsQuery, which stays in the page and is never sent anywhere.
+// Runs before any tracking loads. After a booking iClosed sends people here with the details of the call in the address
+// (event_start_time, event_end_time, timeZone, invitee_email, previewId and more). Keep only the utm_ tags in the address,
+// so no name, email or phone number reaches Meta or Clarity. The script at the bottom reads the original query from
+// window.__bsQuery, which stays in the page and is never sent anywhere.
 (function(){
   window.__bsQuery = location.search;
   if (!location.search) return;
@@ -38,63 +37,136 @@ src="https://www.facebook.com/tr?id=2609465719513721&ev=PageView&noscript=1"
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>BuildSignals | Wait, You're Not Finished</title>
-<meta name="description" content="Your BuildSignals growth call is booked. One more step: accept the calendar invite we just emailed you.">
+<title>BuildSignals | Wait! You're Not Done!</title>
+<meta name="description" content="One more step: accept the calendar invite we just emailed you.">
 <meta name="theme-color" content="#0E1416">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
-<!-- The results section at the bottom uses the shared ad-page styles. This page's own styles below load after them, so the confirmation part looks the same as before. -->
-<link rel="stylesheet" href="/lp/lp.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Barlow:wght@500;600;700&display=swap">
 <style>
-:root{--ink:#111111;--body:#2B2A26;--muted:#6B675C;--line:#E4E0D6;--accent:#E0322B;--bar:#0E1416;--ok:#1B9A5B;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Leo, Dec 27 2026: one step only on this page (accept the invite), then the button to /confirmed.
+   Dark = not done yet. /confirmed is white = done. No cards, no boxes, no icons. */
 *{box-sizing:border-box}
-html,body{margin:0;background:#FFFFFF;color:var(--ink)}
-body{font-family:'Barlow',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+html{background:#0E1416;-webkit-text-size-adjust:100%}
+body{margin:0;background:#0E1416;color:#fff;font-family:'Barlow',system-ui,-apple-system,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+button{font:inherit;color:inherit}
+.top{display:flex;justify-content:center;padding:22px 20px 0}
+.top img{display:block;height:24px;width:auto}
+.stop{width:100%;max-width:1060px;margin:0 auto;padding:26px 22px 40px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
 
-.topbar{background:var(--bar);padding:26px 20px;display:flex;justify-content:center}
-.brand{display:flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none}
-.brand img{display:block;height:30px;width:auto}
+h1{font-family:'Poppins',system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1;margin:0;font-size:clamp(38px,10.6vw,48px)}
+h1 .wait{display:block;font-size:1.62em;line-height:.98;margin:0 0 .06em -.03em}
+.not{font-family:'Poppins',system-ui,sans-serif;font-weight:700;font-size:clamp(20px,5.7vw,26px);line-height:1.25;letter-spacing:-.01em;color:#FF4A3D;margin:12px 0 0}
+.do{font-size:19px;line-height:1.45;margin:16px auto 0;max-width:460px;color:#E8ECEC;text-wrap:balance}
+.do b{color:#fff;font-weight:700}
 
-main.wrap{width:100%;max-width:680px;margin:0 auto;padding:0 24px}
-.ty-after{width:100%;max-width:680px;margin:0 auto;padding:0 24px}
+.ways{width:100%;max-width:430px;margin:2px auto 0;position:relative;z-index:2}
+.mail{display:none}
+.mail button,.add,.cals button{appearance:none;border:0;border-radius:10px;background:#fff;color:#0E1416;font-family:'Poppins',system-ui,sans-serif;font-weight:700;font-size:17px;line-height:1.25;padding:17px 18px;width:100%;cursor:pointer}
+.mail button:hover,.add:hover,.cals button:hover{background:#DFE4E4}
+.cant{font-size:17px;line-height:1.35;margin:0 0 10px;color:#C9D0D0}
+.cant b{color:#fff;font-weight:700}
+.cals{display:flex;gap:10px}
+.to{font-size:17px;font-weight:600;margin:16px 0 10px}
+.cals button{padding:17px 6px}
+[hidden]{display:none!important}
+.hint{font-size:16px;color:#B9C1C2;margin:6px 0 0;max-width:380px;line-height:1.4}
 
-/* Confirmation hero */
-.hero{text-align:center;padding:48px 0 6px}
-.check{width:76px;height:76px;margin:0 auto 22px;display:block}
-h1{font-family:'Poppins',system-ui,sans-serif;font-weight:500;font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-.01em;margin:0}
-h1 .a{color:var(--accent)}
-.sub{font-family:'Barlow',system-ui,sans-serif;font-weight:500;font-size:clamp(16px,1.7vw,20px);line-height:1.5;margin:16px auto 0;max-width:560px;color:var(--body)}
-.sub b{color:var(--ink);font-weight:700}
+.done{width:100%;max-width:430px;margin:26px auto 0;position:relative;z-index:2}
+.only{font-size:17px;line-height:1.35;color:#C9D0D0;margin:0 0 10px;text-align:center;text-wrap:balance}
+.only b{color:#fff;font-weight:700}
+.yes{display:block;border-radius:10px;background:#16803F;color:#fff;font-family:'Poppins',system-ui,sans-serif;font-weight:700;font-size:clamp(18px,4.9vw,20px);line-height:1.25;text-align:center;text-decoration:none;padding:20px 18px}
+.yes:hover{background:#126B34}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
-/* Sections */
-.card{border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin:22px 0}
-.card.invite{border:2px solid var(--accent);margin-top:26px}
-.card.phone{text-align:center}
-.card.phone .tel{display:block;font-family:'Poppins',system-ui,sans-serif;font-weight:600;font-size:clamp(28px,4.2vw,36px);line-height:1.2;color:var(--ink);text-decoration:none;margin:0 0 10px}
-.phone-sub{margin:0 auto;max-width:480px;font-size:16px;line-height:1.5;color:var(--body)}
-.lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 14px}
-ol.steps,ul.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
-.steps li{display:flex;gap:13px;align-items:flex-start;font-size:16px;line-height:1.5;color:var(--body)}
-.steps li b{color:var(--ink)}
-.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-family:'Poppins',sans-serif;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.tick{flex:none;width:22px;height:22px;margin-top:1px}
+/* The clip: a phone that shows the invite being accepted. Drawn with HTML so it is sharp, light and plays everywhere. */
+.clip{--w:min(71vw,290px);width:var(--w);height:calc(var(--w)*1.2);margin:20px 0 -2px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.phone{font-size:calc(var(--w)/30);width:30em;height:61em;border-radius:4.6em;background:#050707;border:.12em solid #4A5254;padding:.95em;position:relative}
+.scr{position:relative;width:100%;height:100%;border-radius:3.7em;overflow:hidden;background:#fff;color:#1F1F1F;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,'Helvetica Neue',Arial,sans-serif;text-align:left;font-weight:400;-webkit-user-select:none;user-select:none}
+.bar{position:absolute;z-index:6;left:0;right:0;top:0;height:4.6em;display:flex;align-items:center;justify-content:space-between;padding:.6em 2.3em 0 2.8em;font-weight:600}
+.bar b{font-size:1.45em;font-weight:600}
+.bar i{width:2.2em;height:1.05em;border:.13em solid currentColor;border-radius:.34em;position:relative;opacity:.9}
+.bar i::before{content:"";position:absolute;inset:.13em .55em .13em .13em;background:currentColor;border-radius:.12em}
+.isl{position:absolute;z-index:7;top:1.05em;left:50%;width:8em;height:2.35em;margin-left:-4em;border-radius:2em;background:#050707}
+.v{position:absolute;inset:0;padding-top:5.2em;background:#fff;transition:transform .42s cubic-bezier(.3,.7,.2,1),opacity .3s}
 
-/* Reschedule note */
-.note{background:#FBF4F3;border:1px solid #F1D9D7;border-radius:12px;padding:18px 20px;margin:22px 0;font-size:15px;line-height:1.5;color:var(--body)}
-.note b{color:var(--ink)}
+.find{margin:.4em 1.3em 1.1em;height:4em;border-radius:2em;background:#EDF1F9;display:flex;align-items:center;padding:0 1.5em;color:#5B6166}
+.find span{font-size:1.38em}
+.row{display:flex;gap:1.15em;padding:1.05em 1.4em;align-items:flex-start}
+.row>img,.row>u{flex:none;width:3.7em;height:3.7em;border-radius:50%;display:block;background:#E3E7EA;object-fit:cover}
+.row div{flex:1;min-width:0}
+.ln{display:flex;justify-content:space-between;gap:.6em}
+.row b,.row time,.row p{font-size:1.38em;line-height:1.38;margin:0}
+.row time{font-size:1.1em;font-weight:700;color:#0B57D0;padding-top:.2em}
+.row p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .sj{font-weight:700}
+.row .sn{color:#5B6166}
+.row s{display:block;height:.95em;border-radius:.5em;background:#E9ECEF;margin:.42em 0}
+.new{background:#fff;overflow:hidden;max-height:0;padding-top:0;padding-bottom:0;opacity:0;transition:max-height .45s cubic-bezier(.3,.7,.2,1),padding .45s,opacity .35s .1s,background .25s}
+[data-s="1"] .new,[data-s="2"] .new,[data-s="3"] .new,[data-s="4"] .new,[data-s="5"] .new,[data-s="6"] .new{max-height:8.4em;padding-top:1.05em;padding-bottom:1.05em;opacity:1}
+[data-s="2"] .new{background:#DCE8FB}
 
-/* Results: the section at the bottom uses /lp/lp.css, the same blocks as the ad pages and /book. */
+.open{transform:translateX(102%)}
+[data-s="3"] .open,[data-s="4"] .open,[data-s="5"] .open,[data-s="6"] .open{transform:none}
+[data-s="3"] .in,[data-s="4"] .in,[data-s="5"] .in,[data-s="6"] .in{transform:translateX(-22%)}
+.bk{font-size:2.8em;line-height:1;padding:0 .5em;color:#444746;height:.95em}
+.open h4{font-size:1.6em;line-height:1.28;font-weight:400;margin:.25em 1em .75em}
+.inv{margin:0 1.3em;background:#F0F4F9;border-radius:1.4em;padding:1.3em 1.3em 1.4em}
+.inv p{margin:0;font-size:1.35em;line-height:1.4;color:#444746}
+.inv .d{font-weight:700;color:#1F1F1F}
+.inv .t{font-size:1.4em;line-height:1.28;color:#1F1F1F;margin:.25em 0 .25em;white-space:nowrap}
+.rs{display:flex;gap:.8em;margin-top:1.3em}
+.rs span{flex:1;height:3.5em;border-radius:2em;border:.1em solid #747775;display:flex;align-items:center;justify-content:center;color:#0B57D0;background:#fff;transition:background .2s,color .2s,border-color .2s}
+.rs em{font-style:normal;font-weight:600;font-size:1.45em}
+[data-s="5"] .rs .y,[data-s="6"] .rs .y{background:#0B57D0;border-color:#0B57D0;color:#fff}
+.who{display:flex;gap:1em;align-items:center;margin:1.5em 1.5em 0}
+.who img{width:3.4em;height:3.4em;border-radius:50%;object-fit:cover}
+.who b{font-size:1.4em}
+.txt{font-size:1.35em;line-height:1.45;margin:.9em 1.15em 0;color:#1F1F1F}
 
-footer{border-top:1px solid var(--line);padding:22px 20px 30px;text-align:center;font-size:13px;color:var(--muted);margin-top:30px}
-footer a{color:var(--muted)}
+.cal{opacity:0;transform:translateY(4%)}
+[data-s="6"] .cal{opacity:1;transform:none}
+.cal h5{font-size:1.9em;font-weight:600;margin:.35em .8em .55em}
+.hr{position:relative;border-top:.1em solid #E2E6E8;height:5.4em;margin-left:5.2em}
+.hr u{position:absolute;left:-4em;top:-.75em;text-decoration:none;color:#70777B;font-size:1.15em}
+.ev{position:absolute;left:.4em;right:1.3em;top:.35em;height:4.9em;z-index:2;border-radius:.8em;background:#0B57D0;color:#fff;padding:.5em 1em;transform:scale(.9);opacity:0;transition:transform .35s .35s cubic-bezier(.2,1.5,.4,1),opacity .2s .35s}
+[data-s="6"] .ev{transform:none;opacity:1}
+.ev b,.ev span{display:block;font-size:1.4em;line-height:1.35}
+.ok{position:absolute;z-index:3;left:1.3em;right:1.3em;top:24.2em;height:4.6em;border-radius:2.3em;background:#16803F;color:#fff;display:flex;align-items:center;justify-content:center;gap:.8em;opacity:0;transform:translateY(1em);transition:.3s .75s}
+[data-s="6"] .ok{opacity:1;transform:none}
+.ok b{font-size:1.55em;font-weight:600}
+.ok svg{width:2em;height:2em}
 
-@media (max-width:480px){
-  .topbar{padding:18px}.brand img{height:26px}
-  .hero{padding:34px 0 4px}
-  .card{padding:22px 18px}
+.tap{position:absolute;z-index:9;width:4.6em;height:4.6em;margin:-2.3em 0 0 -2.3em;border-radius:50%;background:rgba(20,24,26,.32);border:.22em solid rgba(255,255,255,.95);box-shadow:0 .2em .9em rgba(0,0,0,.28);left:60%;top:46em;opacity:0;transition:left .5s cubic-bezier(.3,.7,.2,1),top .5s cubic-bezier(.3,.7,.2,1),opacity .2s,transform .16s}
+[data-s="1"] .tap{left:76%;top:16.4em;opacity:1}
+[data-s="2"] .tap{left:76%;top:16.4em;opacity:1;transform:scale(.78)}
+[data-s="3"] .tap{left:8.4em;top:35em;opacity:0}
+[data-s="4"] .tap{left:8.4em;top:27.6em;opacity:1}
+[data-s="5"] .tap{left:8.4em;top:27.6em;opacity:1;transform:scale(.78)}
+[data-s="6"] .tap{left:8.4em;top:27.6em;opacity:0}
+
+@media (min-width:860px){
+  .top{justify-content:flex-start;max-width:1060px;margin:0 auto;padding:30px 22px 0}
+  .top img{height:27px}
+  .stop{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto auto 1fr;column-gap:72px;text-align:left;justify-items:start;padding:30px 22px 50px;min-height:min(740px,calc(100vh - 60px))}
+  .say{grid-column:1;grid-row:2}
+  .ways{grid-column:1;grid-row:3;margin:26px 0 0}
+  .done{grid-column:1;grid-row:4;margin:30px 0 0}
+  .clip{--w:308px;height:626px;grid-column:2;grid-row:1/6;margin:0;align-self:center;-webkit-mask-image:none;mask-image:none;overflow:visible}
+  h1{font-size:62px}
+  .not{font-size:31px;margin-top:16px}
+  .do{font-size:21px;margin:20px 0 0;max-width:500px;text-wrap:pretty}
+  .mail{display:flex;gap:10px}
+  .cant{margin:16px 0 0}
+  #other{margin:2px 0 0}
+  .add{display:inline;width:auto;padding:4px 0;font-size:17px;background:none!important;color:#fff;font-family:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+  .to{margin:10px 0 8px}
+  .only{text-align:left}
+  .yes{font-size:21px;padding:21px 24px}
 }
+@media (max-width:359px){h1{font-size:34px}}
+@media (prefers-reduced-motion:reduce){.scr *{transition:none!important}}
 </style>
 <!-- Microsoft Clarity (heatmaps + session recordings) -->
 <script type="text/javascript">
@@ -105,110 +177,116 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, documen
 </head>
 <body>
 
-<div class="topbar"><a class="brand" href="/"><img src="https://apply.buildsignals.com/buildsignals-horizontal-white.png" alt="BuildSignals" height="30"></a></div>
+<div class="top"><a href="/"><img src="/buildsignals-horizontal-white.png" alt="BuildSignals" width="188" height="24"></a></div>
 
-<main class="wrap">
+<main class="stop">
+  <div class="say">
+    <h1><span class="wait">WAIT!</span> You're not done!</h1>
+    <p class="not">Your call is NOT confirmed...</p>
+    <p class="do">We just emailed you a calendar invite<span id="when"></span>. Open that email and tap <b>Yes</b>.</p>
+  </div>
 
-  <!-- Leo, Dec 20 2026: the page opens with "Wait... you're not finished" at the top middle, then how to accept the
-       calendar invite. The invite is a Google Calendar invitation from Leo Melaye's calendar (iClosed event "strategy-call"),
-       subject "Invitation: <name> x Bathroom Remodeling Growth Call. ...", with the Google Meet link inside. -->
-  <section class="hero">
-    <h1>Wait... you're <span class="a">not finished</span>.</h1>
-    <p class="sub">Your call is booked. Now take 30 seconds to <b>accept the calendar invite</b> we just sent to your email, so the call is on your calendar.</p>
-  </section>
+  <!-- The invite is a Google Calendar email from Leo Melaye, subject "Invitation: <name> x Bathroom Remodeling Growth Call. ...",
+       with Yes / No / Maybe in it. Gmail users who never wrote with Leo get "Invitation from an unknown sender: ..." and the line
+       "This event isn't in your calendar yet", so the call really isn't on their calendar until they tap Yes. If the host or the event name changes in iClosed, change them here too. -->
+  <div class="clip">
+    <div class="phone" id="phone" data-s="5" role="img" aria-label="Short clip: open the email from Leo Melaye that starts with Invitation, then tap Yes. It's on your calendar.">
+      <div class="scr" aria-hidden="true">
+        <div class="bar"><b id="clock">9:41</b><i></i></div><div class="isl"></div>
+        <div class="v in">
+          <div class="find"><span>Search in mail</span></div>
+          <div class="row new"><img src="/lp/leo-face.webp" alt="" width="96" height="96"><div><div class="ln"><b>Leo Melaye</b><time>now</time></div><p class="sj">Invitation from an unknown sender: Bathroom Remodeling Growth Call</p><p class="sn js-when">Your call with BuildSignals</p></div></div>
+          <div class="row"><u></u><div><s style="width:46%"></s><s style="width:88%"></s><s style="width:70%"></s></div></div>
+          <div class="row"><u></u><div><s style="width:34%"></s><s style="width:76%"></s><s style="width:84%"></s></div></div>
+          <div class="row"><u></u><div><s style="width:52%"></s><s style="width:80%"></s><s style="width:58%"></s></div></div>
+          <div class="row"><u></u><div><s style="width:40%"></s><s style="width:90%"></s><s style="width:66%"></s></div></div>
+          <div class="row"><u></u><div><s style="width:48%"></s><s style="width:72%"></s><s style="width:80%"></s></div></div>
+        </div>
+        <div class="v open">
+          <div class="bk">&#8249;</div>
+          <h4>Invitation from an unknown sender: Bathroom Remodeling Growth Call</h4>
+          <div class="inv"><p class="d js-when">Your call with BuildSignals</p><p class="t">Bathroom Remodeling Growth Call</p><p>Leo Melaye, organizer</p>
+            <div class="rs"><span class="y"><em>Yes</em></span><span><em>No</em></span><span><em>Maybe</em></span></div></div>
+          <div class="who"><img src="/lp/leo-face.webp" alt="" width="96" height="96"><b>Leo Melaye</b></div>
+          <p class="txt"><b>This event isn't in your calendar yet</b></p>
+          <p class="txt">Please click on the "YES" button in this email to confirm your attendance.</p>
+        </div>
+        <div class="v cal">
+          <h5 id="calday">Your calendar</h5>
+          <div class="hr"><u class="h0">9 AM</u></div>
+          <div class="hr"><u class="h1">10 AM</u><div class="ev"><b>Growth Call</b><span class="js-time">Leo Melaye, BuildSignals</span></div></div>
+          <div class="hr"><u class="h2">11 AM</u></div>
+          <div class="hr"><u class="h3">12 PM</u></div>
+          <div class="hr"></div>
+          <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.8l5 5L19.5 7"/></svg><b>Call confirmed</b></div>
+        </div>
+        <i class="tap"></i>
+      </div>
+    </div>
+  </div>
 
-  <section class="card invite">
-    <p class="lbl">Accept your invite</p>
-    <ol class="steps">
-      <li><span class="num">1</span><span><b>Open your email.</b> Look for the email from <b>Leo Melaye</b> whose subject starts with <b>"Invitation:"</b> and says <b>Growth Call</b>. It has your call time and the Google Meet link.</span></li>
-      <li><span class="num">2</span><span><b>Tap "Yes"</b> in the invite to accept it. In Outlook or Apple Mail the button says <b>"Accept"</b>.</span></li>
-      <li><span class="num">3</span><span><b>Don't see it?</b> Check your Spam and Promotions folders. If it's there, mark it "Not spam", then tap "Yes".</span></li>
-    </ol>
-  </section>
+  <script>
+  // The clip. It needs nothing else on the page. Without any script it shows the invite with Yes pressed.
+  (function(){
+  var p = document.getElementById('phone'), t = new Date();
+    document.getElementById('clock').textContent = (t.getHours() % 12 || 12) + ':' + ('0' + t.getMinutes()).slice(-2);
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) { p.setAttribute('data-s', '5'); return; }
+    var steps = [[0, 500], [1, 1700], [2, 350], [3, 1100], [4, 900], [5, 1100], [6, 3600]], i = 0;
+    (function next(){ p.setAttribute('data-s', steps[i][0]); var w = steps[i][1]; i = (i + 1) % steps.length; setTimeout(next, w); })();
+  })();
+  </script>
 
-  <!-- Leo, Dec 20 2026: show the number we text from. (971) 290-5686 is the Build Signals GHL default number: texts to
-       iClosed bookers go out from it (checked in Conversations) and Ariel's calls do too. If the default number changes, change it here. -->
-  <section class="card phone">
-    <p class="lbl">Look out for this number</p>
-    <a class="tel" href="tel:+19712905686">(971) 290-5686</a>
-    <p class="phone-sub">We'll be texting you from this number. We will be trying to reach you to learn more about your business before our call.</p>
-  </section>
+  <div class="ways">
+    <div class="mail" id="mail"></div>
+    <p class="cant">It may say "unknown sender", that's us. Not there? Check spam for <b>Leo Melaye</b>.</p>
+    <div id="other" hidden>
+      <button class="add" id="add" type="button">Or add the call to my calendar</button>
+      <div id="pick" hidden><p class="to">Add the call to:</p><div class="cals" id="cals"></div></div></div>
+    <p class="hint" id="hint" hidden></p>
+  </div>
 
+  <div class="done"><p class="only" id="only">Only press this after you tapped <b>Yes</b> in the email.</p><a class="yes" id="yes" href="/confirmed">Yes, I confirmed my call</a></div>
 </main>
 
-<section class="proof" id="results" aria-labelledby="proof-h"><div class="wrap">
-<h2 id="proof-h">While you wait, here's what this looks like.</h2>
-<p class="proof-sub">Every result below comes straight from our clients' pipelines, texts and stories. Homeowner names are blurred. Tap any picture to see it full size.</p>
-<article class="client"><div class="head"><div class="txt"><p class="who">Valencia Construction Pros</p><p class="big"><span class="a">$279,025</span> closed from 12 jobs since July.</p><p class="line">It started with $44,000 closed in their first 12 days.</p></div><figure class="callpic"><img src="/call-valencia.jpg" alt="Leo Melaye on a call with Ricardo Valencia" width="1200" height="336" loading="lazy"><figcaption>Kickoff call with Ricardo Valencia</figcaption></figure></div><div class="crm"><a href="/lp/results/valencia-closed-12-jobs.webp" target="_blank" rel="noopener"><img src="/lp/results/valencia-closed-1.webp" alt="Valencia Construction Pros pipeline, Closed column: 12 won jobs, $279,025 (part 1 of 3)" width="420" height="820" loading="lazy"></a><a href="/lp/results/valencia-closed-12-jobs.webp" target="_blank" rel="noopener"><img src="/lp/results/valencia-closed-2.webp" alt="Valencia Construction Pros pipeline, Closed column: 12 won jobs, $279,025 (part 2 of 3)" width="420" height="853" loading="lazy"></a><a href="/lp/results/valencia-closed-12-jobs.webp" target="_blank" rel="noopener"><img src="/lp/results/valencia-closed-3.webp" alt="Valencia Construction Pros pipeline, Closed column: 12 won jobs, $279,025 (part 3 of 3)" width="420" height="861" loading="lazy"></a></div><p class="crmcap">Their pipeline's Closed column: all 12 jobs, $279,025.<span class="swipe"> Swipe to see all 12.</span></p><div class="pics"><figure><a href="/results-valencia-1%20(1).jpg" target="_blank" rel="noopener"><img src="/results-valencia-1%20(1).jpg" alt="Valencia Construction Pros: $44,000 in closed deals in 12 days" width="720" height="1282" loading="lazy"></a><figcaption>$44,000 closed in their first 12 days</figcaption></figure></div></article>
-<article class="client"><div class="head"><div class="txt"><p class="who">CaliFirst Remodel</p><p class="big"><span class="a">$145,751</span> closed in 30 days.</p><p class="line">8 jobs in one month: 5 bathrooms and 3 roofs.</p></div></div><div class="crm"><a href="/lp/results/califirst-closed-8-jobs.webp" target="_blank" rel="noopener"><img src="/lp/results/califirst-closed-1.webp" alt="CaliFirst Remodel pipeline, Closed column: 8 jobs, $145,751 (part 1 of 3)" width="420" height="675" loading="lazy"></a><a href="/lp/results/califirst-closed-8-jobs.webp" target="_blank" rel="noopener"><img src="/lp/results/califirst-closed-2.webp" alt="CaliFirst Remodel pipeline, Closed column: 8 jobs, $145,751 (part 2 of 3)" width="420" height="661" loading="lazy"></a><a href="/lp/results/califirst-closed-8-jobs.webp" target="_blank" rel="noopener"><img src="/lp/results/califirst-closed-3.webp" alt="CaliFirst Remodel pipeline, Closed column: 8 jobs, $145,751 (part 3 of 3)" width="420" height="466" loading="lazy"></a></div><p class="crmcap">Their pipeline: all 8 closed jobs, $145,751.<span class="swipe"> Swipe to see all 8.</span></p></article>
-<article class="client"><div class="head"><div class="txt"><p class="who">MTR Baths</p><p class="big">Over <span class="a">$140,000</span> closed in one month.</p><p class="line">Their biggest month ever, and $275,000 closed this year.</p></div></div><div class="pics"><figure><a href="/lp/results/mtr-140k-month.jpg" target="_blank" rel="noopener"><img src="/lp/results/mtr-140k-month.jpg" alt="MTR Baths: over $140k closed this month" width="720" height="1282" loading="lazy"></a><figcaption>"We're at over 140k this month"</figcaption></figure><figure><a href="/lp/results/mtr-4-bathrooms-one-week.jpg" target="_blank" rel="noopener"><img src="/lp/results/mtr-4-bathrooms-one-week.jpg" alt="MTR Baths: 4 more bathrooms closed in one week" width="720" height="1282" loading="lazy"></a><figcaption>4 more bathrooms closed in one week</figcaption></figure><figure><a href="/lp/results/mtr-135k-this-year.jpg" target="_blank" rel="noopener"><img src="/lp/results/mtr-135k-this-year.jpg" alt="MTR Baths: over $135,000 in the first half of the year" width="720" height="1282" loading="lazy"></a><figcaption>Over $135,000 by mid-year</figcaption></figure></div></article>
-<article class="client"><div class="head"><div class="txt"><p class="who">H. Flores Construction</p><p class="big">6 appointments and <span class="a">$120,000</span> on the board in 5 days.</p><p class="line">Since July: $73,299 closed from 6 jobs.</p></div><figure class="callpic"><img src="/call-hflores.jpg" alt="Leo Melaye on a call with Huver Flores" width="1200" height="794" loading="lazy"><figcaption>Leo with Huver Flores, owner</figcaption></figure></div><div class="pics"><figure><a href="/results-hflores-1%20(1).jpg" target="_blank" rel="noopener"><img src="/results-hflores-1%20(1).jpg" alt="H. Flores Construction: 6 appointments and $120k scheduled in 5 days" width="720" height="1282" loading="lazy"></a><figcaption>6 appointments in the first 5 days</figcaption></figure><figure><a href="/lp/results/hflores-16k-first-deal.jpg" target="_blank" rel="noopener"><img src="/lp/results/hflores-16k-first-deal.jpg" alt="H. Flores Construction: first deal, a $16,000 job in 3 weeks" width="720" height="1282" loading="lazy"></a><figcaption>First deal: $16,000 in 3 weeks</figcaption></figure><figure><a href="/lp/results/hflores-3-jobs-44k.jpg" target="_blank" rel="noopener"><img src="/lp/results/hflores-3-jobs-44k.jpg" alt="H. Flores Construction: 3 jobs, $44k in remodels in under 30 days" width="720" height="1282" loading="lazy"></a><figcaption>3 jobs, $44K in under 30 days</figcaption></figure></div></article>
-<article class="client"><div class="head"><div class="txt"><p class="who">Contractor 2.0</p><p class="big"><span class="a">$22,000</span> kitchen signed on day 10.</p><p class="line">First appointment 15 minutes after launch. The second inside 12 hours.</p></div><figure class="callpic"><img src="/call-esteban.jpg" alt="Leo Melaye on a call with Esteban Molina" width="1200" height="791" loading="lazy"><figcaption>Leo with Esteban Molina, owner</figcaption></figure></div><div class="pics"><figure><a href="/results-contractor2-1%20(1).jpg" target="_blank" rel="noopener"><img src="/results-contractor2-1%20(1).jpg" alt="Contractor 2.0: first appointment 15 minutes after the ads went up" width="720" height="1282" loading="lazy"></a><figcaption>First appointment, 15 minutes after launch</figcaption></figure><figure><a href="/results-contractor2-2%20(1).jpg" target="_blank" rel="noopener"><img src="/results-contractor2-2%20(1).jpg" alt="Contractor 2.0: second appointment in less than 12 hours" width="720" height="1282" loading="lazy"></a><figcaption>Second one inside 12 hours</figcaption></figure><figure><a href="/lp/results/contractor2-22k-kitchen.jpg" target="_blank" rel="noopener"><img src="/lp/results/contractor2-22k-kitchen.jpg" alt="Contractor 2.0: a $22,000 kitchen closed in 10 days" width="720" height="1282" loading="lazy"></a><figcaption>$22,000 kitchen closed on day 10</figcaption></figure></div></article>
-<article class="client"><div class="head"><div class="txt"><p class="big">Over <span class="a">$2.8M</span> generated for our clients this year.</p><p class="line">One LA remodeler: 71 booked bath appointments from our ads in its first five weeks.</p><p class="line">23 five-star reviews on Google.</p></div></div></article>
-</div></section>
-
-<!-- Leo, Dec 20 2026: the results come right under the phone number. The call details, prep tips and the reschedule note follow them. -->
-<div class="ty-after">
-
-  <section class="card">
-    <p class="lbl">What happens on the call</p>
-    <ol class="steps">
-      <li><span class="num">1</span><span>A quick <b>15 minutes, one on one</b>. No slide deck and no pressure.</span></li>
-      <li><span class="num">2</span><span id="ty-step2">We check whether <b>your area is still open</b>. We only work with one company per trade in each area.</span></li>
-      <li><span class="num">3</span><span id="ty-step3">If it is a fit, we start your <b>30-day trial: $1 to put your card on file, no retainer for 30 days, $100 per shown appointment</b>. No-shows cost nothing. Your ad budget goes straight to Meta from your own ad account ($100 a day minimum).</span></li>
-    </ol>
-  </section>
-
-  <section class="card">
-    <p class="lbl">Before we talk</p>
-    <ul class="steps">
-      <li><svg class="tick" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#FBEAE9"></circle><path d="M6.5 11.3l3 3 6-6.6" stroke="#E0322B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Be somewhere quiet where you can talk freely for 15 minutes.</span></li>
-      <li><svg class="tick" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#FBEAE9"></circle><path d="M6.5 11.3l3 3 6-6.6" stroke="#E0322B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Have whoever makes the call on marketing spend on with you.</span></li>
-      <li><svg class="tick" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#FBEAE9"></circle><path d="M6.5 11.3l3 3 6-6.6" stroke="#E0322B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Know your average job value and how many jobs a month you can take, so we can run your real numbers.</span></li>
-    </ul>
-  </section>
-
-  <div class="note" id="ty-note">Something came up? Use the <b>reschedule link in your confirmation email</b> instead of missing the call. Spots are limited and we hold your area open for this time.</div>
-
-  <!-- OPTIONAL VSL: a 60 to 90 second "here is what to expect" video from Leo lifts show rate a lot.
-       When you have one, paste your embed here, for example:
-       <div style="margin:26px 0"><div style="position:relative;padding-top:56.25%"><iframe src="YOUR_VIDEO_EMBED_URL" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:14px" allow="autoplay; fullscreen" allowfullscreen></iframe></div></div>
-  -->
-
-</div>
-
-<footer>BuildSignals &middot; (213) 449-7226 &middot; <a href="https://buildsignals.com/privacy.html">Privacy</a> &middot; <a href="https://buildsignals.com/terms.html">Terms</a></footer>
-
+<script src="/lp/call.js"></script>
 <script>
-  // Booked from the LA offer (apply.buildsignals.com/la)? Swap in the LA terms.
-  (function(){
-    var q = ((window.__bsQuery || location.search) + ' ' + document.referrer).toLowerCase();
-    // Pay per lead ads (Dec 26 2026): utm_campaign ppl87-dec26, pages /per-lead, /under-10-percent, /new-way and /beat-them.
-    if (q.indexOf('ppl87') > -1 || q.indexOf('/per-lead') > -1 || q.indexOf('/under-10-percent') > -1 || q.indexOf('/new-way') > -1 || q.indexOf('/beat-them') > -1) {
-      document.getElementById('ty-step2').innerHTML = 'We look at <b>your ZIP codes and who on your team calls the leads</b>.';
-      document.getElementById('ty-step3').innerHTML = 'If it is a fit, you set a weekly cap and we launch: <b>$87 per exclusive + verified bath remodel lead. No ad spend, no monthly retainer, no setup fee</b>.';
-      document.getElementById('ty-note').innerHTML = 'Something came up? Use the <b>reschedule link in your confirmation email</b> instead of missing the call.';
-      return;
-    }
-    if (q.indexOf('guarantee') > -1) {
-      document.getElementById('ty-step2').innerHTML = 'We look at <b>your area, your average job and how many appointments you can handle</b>.';
-      document.getElementById('ty-step3').innerHTML = 'If it is a fit, we launch: <b>15 sat appointments in your first 30 days on $1,500 in ad spend or less, or your money back</b>. $1,000 a month + 5% of the jobs you close. Your ad spend goes straight to Meta.';
-      return;
-    }
-    if (q.indexOf('ppc1k5') > -1 || q.indexOf('/ppc') > -1) {
-      document.getElementById('ty-step2').innerHTML = 'We look at <b>your area, your average job and your close rate</b> to make sure we can move the needle.';
-      document.getElementById('ty-step3').innerHTML = 'If it is a fit, we launch: <b>pay per close</b>: $1,000 a month + 5% of the jobs we close for you. No setup fee, no contract. Your ad spend goes straight to Meta.';
-      return;
-    }
-    if (q.indexOf('pickyournumber') > -1 || q.indexOf('ladder') > -1 || q.indexOf('/pick') > -1) {
-      document.getElementById('ty-step2').innerHTML = 'We look at <b>your area, average job and close rate</b> to make sure we can hit $100K for you.';
-      document.getElementById('ty-step3').innerHTML = 'If it is a fit: <b>$100K in new jobs in 2 months, or you owe us nothing</b>. Your ad spend goes straight to Meta.';
-      return;
-    }
-    if (q.indexOf('la2wkfree') === -1) return;
-    document.getElementById('ty-step2').innerHTML = 'We check whether <b>one of the 5 LA spots is still open</b> for you.';
-    document.getElementById('ty-step3').innerHTML = 'If it is a fit, your <b>first 2 weeks are free</b>: you cover the ad spend, and if you don\'t sign $25k from our appointments we refund it. After that, pay per close if you like us.';
-  })();
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var c = BSCall.read(window.__bsQuery);   // {start, end, tz, email, id}; anything iClosed didn't send stays empty
+  if (!c.start) { var k = BSCall.kept(); if (k.start && k.start > new Date()) { k.email = c.email; c = k; } }   // the page was loaded again
+  BSCall.keep(c);                          // the time only, for /confirmed (no email, no name)
+
+  // The call's own day and time, in the words and in the clip
+  if (c.start) {
+    var f = function(o){ return BSCall.fmt(c.start, c.tz, o).replace(/ (\d+)$/, '\u00a0$1'); }, at = function(d){ return BSCall.time(d, c.tz).replace(' ', '\u00a0'); };
+    $('when').innerHTML = ' for <b>' + f({weekday:'long', month:'long', day:'numeric'}) + ' at ' + at(c.start) + '</b>';
+    [].forEach.call(document.querySelectorAll('.js-when'), function(e){ e.textContent = f({weekday:'short', month:'short', day:'numeric'}) + ', ' + BSCall.time(c.start, c.tz); });
+    document.querySelector('.js-time').textContent = BSCall.time(c.start, c.tz) + (c.end ? ' to ' + BSCall.time(c.end, c.tz) : '');
+    $('calday').textContent = f({weekday:'long', month:'short', day:'numeric'});
+    var hour = +BSCall.fmt(c.start, c.tz, {hour:'numeric', hourCycle:'h23'});
+    [0,1,2,3].forEach(function(i){ var h = (hour + i + 23) % 24; document.querySelector('.h' + i).textContent = (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); });
+  }
+
+  // On a computer: a button that opens their inbox right at the invite (on a phone the email app is one swipe away and the clip shows it)
+  if (!BSCall.phone) BSCall.inbox(c.email, function(list){
+    $('mail').innerHTML = '';
+    list.forEach(function(m){ var b = document.createElement('button'); b.type = 'button'; b.textContent = m.label; b.onclick = m.open; $('mail').appendChild(b); });
+  });
+
+  // Everything filled in, they only press save
+  if (c.start) {
+    $('other').hidden = false;
+    $('add').onclick = function(){ $('pick').hidden = false; $('add').hidden = true; };
+    BSCall.calendars(c).forEach(function(k){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = k.label;
+      b.onclick = function(){ $('only').textContent = 'Saved it? Then press this.'; k.open(function(){ $('hint').textContent = 'Nothing opened? Open the invite in your email instead and tap Yes.'; $('hint').hidden = false; }); };
+      $('cals').appendChild(b);
+    });
+  }
+
+  // The button keeps the ad's tags
+  $('yes').href = '/confirmed' + location.search;
+})();
 </script>
 </body>
 </html>
